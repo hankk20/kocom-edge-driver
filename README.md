@@ -35,7 +35,7 @@ SmartThings Hub가 LAN TCP-RS485 브리지(EW11 계열 포함)에 연결되고, 
 
 ## 동작 방식
 
-1. SmartThings 앱에서 `Scan Nearby`를 실행하면 설정용 부모 gateway device가 생성됩니다.
+1. SmartThings 앱에서 `Scan Nearby`를 실행하면 설정용 부모 gateway device가 없을 때 하나만 생성됩니다.
 2. 부모 device preference에 브리지 `host`, `port`를 입력합니다.
 3. 드라이버가 TCP 세션을 열고 코콤 프레임을 수신합니다.
 4. 프레임이 장치 상태로 해석되면 필요한 child device를 생성하고 상태를 반영합니다.
@@ -100,9 +100,11 @@ git tag v0.1.1
 ### 3. SmartThings 앱에서 추가
 
 1. 허브가 연결된 위치(Location)에서 `Scan Nearby`를 실행합니다.
-2. `Kocom Gateway N` 부모 device가 생성되면 상세 화면으로 들어갑니다.
+2. `Kocom Gateway` 부모 device가 생성되면 상세 화면으로 들어갑니다.
 3. preference에 브리지 `host`와 `port`를 입력합니다.
 4. 월패드에서 실제 장치를 한 번 조작하거나 상태 프레임이 들어오면 child device가 생성됩니다.
+
+이미 부모 gateway device가 있으면 이후 `Scan Nearby`에서는 추가 gateway를 생성하지 않습니다.
 
 ## 부모 device preference
 
