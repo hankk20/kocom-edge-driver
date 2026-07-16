@@ -19,11 +19,11 @@ function discovery.discovery_handler(driver, _, should_continue)
   local metadata = {
     type = "LAN",
     device_network_id = "kocom-gateway-1",
-    label = "Kocom Gateway 1",
+    label = "Kocom Gateway",
     profile = constants.PARENT_PROFILE,
     manufacturer = "KOCOM",
     model = "RS485 Gateway",
-    vendor_provided_label = "Kocom Gateway 1",
+    vendor_provided_label = "Kocom Gateway",
   }
 
   log.info_with({ hub_logs = true }, string.format("Creating Kocom gateway placeholder %s", metadata.device_network_id))

@@ -29,6 +29,7 @@ test.register_coroutine_test(
     assert(created ~= nil, "expected discovery metadata to be created")
     assert(created.type == "LAN", "expected LAN parent")
     assert(created.device_network_id == "kocom-gateway-1", "expected stable parent network id")
+    assert(created.label == "Kocom Gateway", "expected parent label without a numeric suffix")
     assert(created.profile == "gateway", "expected gateway profile")
   end
 )

@@ -100,7 +100,7 @@ git tag v0.1.1
 ### 3. SmartThings 앱에서 추가
 
 1. 허브가 연결된 위치(Location)에서 `Scan Nearby`를 실행합니다.
-2. `Kocom Gateway 1` 부모 device가 생성되면 상세 화면으로 들어갑니다.
+2. `Kocom Gateway` 부모 device가 생성되면 상세 화면으로 들어갑니다.
 3. preference에 브리지 `host`와 `port`를 입력합니다.
 4. 월패드에서 실제 장치를 한 번 조작하거나 상태 프레임이 들어오면 child device가 생성됩니다.
 
