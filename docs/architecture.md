@@ -23,7 +23,7 @@
 
 ## 런타임 흐름
 
-1. 사용자가 `Scan Nearby`를 실행하면 `discovery.lua`가 설정용 부모 device를 만든다.
+1. 사용자가 `Scan Nearby`를 실행하면 `discovery.lua`가 기존 부모가 없을 때만 설정용 부모 device를 만든다.
 2. 사용자는 부모 device preference에서 `host`와 `port`를 입력한다.
 3. `infoChanged`가 발생하면 `preferences.lua`가 설정을 검증하고 `session.lua`를 재시작한다.
 4. `session.lua`는 `transport.lua`를 통해 TCP 연결을 열고 읽기 루프를 시작한다.
@@ -46,7 +46,7 @@
 ### `src/discovery.lua`
 
 - 자동 네트워크 검색 대신 수동 설정용 부모만 생성
-- 이미 미설정 부모가 있으면 중복 생성 방지
+- 설정 여부와 관계없이 이미 부모가 있으면 중복 생성 방지
 
 ### `src/lifecycle_handlers.lua`
 

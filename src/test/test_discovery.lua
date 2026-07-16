@@ -28,6 +28,7 @@ test.register_coroutine_test(
 
     assert(created ~= nil, "expected discovery metadata to be created")
     assert(created.type == "LAN", "expected LAN parent")
+    assert(created.device_network_id == "kocom-gateway-1", "expected stable parent network id")
     assert(created.profile == "gateway", "expected gateway profile")
   end
 )
@@ -50,6 +51,27 @@ test.register_coroutine_test(
 
     discovery.discovery_handler(driver, nil, function() return true end)
     assert(create_calls == 0, "expected no new device when unconfigured parent exists")
+  end
+)
+
+test.register_coroutine_test(
+  "discovery should skip when a configured parent exists",
+  function()
+    local create_calls = 0
+    local driver = {
+      get_devices = function()
+        return {
+          fake_parent("kocom-gateway-1", "192.168.0.10"),
+        }
+      end,
+      try_create_device = function()
+        create_calls = create_calls + 1
+        return true
+      end,
+    }
+
+    discovery.discovery_handler(driver, nil, function() return true end)
+    assert(create_calls == 0, "expected no new device when a configured parent exists")
   end
 )
 
